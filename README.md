@@ -1,132 +1,227 @@
-# AI Code Review Assistant 🚀
+# AI Code Review Assistant
 
-> An intelligent, full-stack automated code quality workstation combining Stage 1 Static AST Linting and Stage 2 AI Semantic Reasoning to detect security vulnerabilities, syntax flaws, code smells, and cyclomatic complexity with auto-generated documentation and a world-class 5-color radiant UI.
+> A full-stack automated code review platform combining **Stage 1 Static AST Analysis** and **Stage 2 AI Semantic Reasoning** to detect syntax flaws, security risks, code smells, and cyclomatic complexity—paired with automated technical documentation generation and an interactive analytics dashboard.
 
-[![Node.js](https://img.shields.io/badge/Node.js-v24_LTS-green.svg)](https://nodejs.org/)
-[![React](https://img.shields.io/badge/React-18-blue.svg)](https://react.dev/)
-[![SQLite](https://img.shields.io/badge/SQLite-native-003B57.svg)](https://sqlite.org/)
-[![TailwindCSS](https://img.shields.io/badge/TailwindCSS-v3.4-38B2AC.svg)](https://tailwindcss.com/)
-[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
-
----
-
-## 🎨 5-Color Radiant Theme & AI Guardian
-
-The UI features a strictly curated 5-color aesthetic inspired by modern design palettes:
-- **Sand**: `#C1AE7C`
-- **Bubblegum Pink**: `#E16F7C`
-- **Sweet Peony**: `#DD5E98`
-- **Vivid Orchid**: `#CC4BC2`
-- **Blackberry Cream**: `#6C3A5C`
-
-### 🌟 Interactive Corner Square AI Guardian:
-Positioned at the bottom corner touching the window edges with an animated moving light mesh background, dynamic star shining sparkles (`animate-star-shine`), and real-time status telemetry of both Stage 1 (AST Linter) and Stage 2 (AI Reasoning) engines.
+![Node.js](https://img.shields.io/badge/Node.js-24_LTS-339933?style=for-the-badge&logo=nodedotjs&logoColor=white)
+![React](https://img.shields.io/badge/React-18-61DAFB?style=for-the-badge&logo=react&logoColor=black)
+![Express](https://img.shields.io/badge/Express-4.21-000000?style=for-the-badge&logo=express&logoColor=white)
+![SQLite](https://img.shields.io/badge/SQLite-Native-003B57?style=for-the-badge&logo=sqlite&logoColor=white)
+![TailwindCSS](https://img.shields.io/badge/Tailwind_CSS-3.4-38B2AC?style=for-the-badge&logo=tailwind-css&logoColor=white)
+![Monaco Editor](https://img.shields.io/badge/Monaco-Editor-007ACC?style=for-the-badge&logo=visualstudiocode&logoColor=white)
+![License: MIT](https://img.shields.io/badge/License-MIT-F72585?style=for-the-badge)
 
 ---
 
-## 📋 Comprehensive 14-Day Curriculum Milestones
+## Screenshots
 
-All 14 days of the internship curriculum have been implemented, verified, and committed with zero technical debt:
+### Analytics Dashboard
+Real-time code quality KPIs, historical score progression area charts, and language distribution analytics with dark/light theme support.
 
-- [x] **Day 1**: Project planning, architectural specifications, UI wireframes, Git repository setup ([DAY_01_PLANNING.md](docs/DAY_01_PLANNING.md), [WIREFRAMES.md](docs/WIREFRAMES.md))
-- [x] **Day 2**: Database schema with SQLite (`node:sqlite`) and JWT auth with bcrypt ([DATABASE_SCHEMA.md](docs/DATABASE_SCHEMA.md))
-- [x] **Day 3**: Dashboard layout, navigation sidebar, theme toggle, and auth routing
-- [x] **Day 4**: Monaco code editor snippet input, presets, and Multer multi-file upload
-- [x] **Day 5**: GitHub Repository integration architecture & educational inspector endpoint ([DAY_05_GITHUB_INTEGRATION_ARCH.md](docs/DAY_05_GITHUB_INTEGRATION_ARCH.md))
-- [x] **Day 6**: Stage 1 Static Code Analysis AST Engine (ESLint rules, security credentials check, loose equality, eval detector)
-- [x] **Day 7**: Static analysis interactive results dashboard with severity filtering and line jumping in Monaco
-- [x] **Day 8**: Stage 2 AI code review engine (code explanation, bug detection, naming suggestions, refactoring)
-- [x] **Day 9**: Cyclomatic complexity metrics ($M = E - N + 2P$), LOC, function breakdown, and code smell heuristics
-- [x] **Day 10**: Auto-documentation generator for functions (JSDoc/Docstring), classes, and REST APIs
-- [x] **Day 11**: Review history listing, live keyword search, language filtering, and deletion
-- [x] **Day 12**: Centralized validation, error boundaries, and master test runner (`run_tests.js`)
-- [x] **Day 13**: ThemeProvider (Dark/Light mode), Recharts analytics area charts, and responsive UX
-- [x] **Day 14**: Cloud deployment configs (`render.yaml`, `vercel.json`, `Dockerfile`), API reference ([API_DOCUMENTATION.md](docs/API_DOCUMENTATION.md)), and test cases ([SAMPLE_TEST_CASES.md](docs/SAMPLE_TEST_CASES.md))
+![Analytics Dashboard](docs/images/dashboard-overview.jpg)
+
+### Review Studio & Code Workspace
+VS Code-powered Monaco Editor supporting multiple programming languages, starter templates, snippet persistence, and one-click multi-stage analysis.
+
+![Review Studio & Code Workspace](docs/images/review-studio.jpg)
+
+### Static Analysis Results & Severity Filtering
+Detailed AST inspection breakdown with letter-grade quality scoring, severity filters (`Error`, `Warning`, `Info`), inline remediation hints, report copying, and JSON export.
+
+![Static Analysis Results](docs/images/static-analysis-results.jpg)
+
+### Multi-File Source Upload
+Drag-and-drop multi-file uploader supporting `.js`, `.jsx`, `.ts`, `.tsx`, `.py`, `.java`, `.cpp`, `.html`, and `.css` with automatic language detection.
+
+![Multi-File Upload](docs/images/file-upload.jpg)
+
+### Authentication Workstation
+JWT-backed sign-in and registration interface with password recovery and one-click demo access.
+
+![Authentication Screen](docs/images/login-page.jpg)
 
 ---
 
-## 🛠️ Tech Stack & Architecture
+## Key Features
+
+### 1. Two-Stage Automated Code Review Pipeline
+- **Stage 1 — Static AST Analysis (`espree` & language parsers)**:
+  - Detects syntax errors with exact line and column reporting.
+  - Flags deprecated `var` usage, unused variables, loose equality (`==` / `!=`), dangerous `eval()` calls, hardcoded secrets/credentials, duplicate code blocks, and formatting issues.
+  - Interactive line-jump navigation that focuses the Monaco Editor directly on flagged lines.
+  - Severity filtering, one-click fix copying, summary report copying, and JSON report download.
+- **Stage 2 — AI Semantic Review & Refactoring**:
+  - Generates an executive summary and plain-English explanation of code behavior and control flow.
+  - Identifies logic bugs, edge cases, naming improvements, and performance optimizations.
+  - Produces refactored code suggestions with one-click copy support.
+  - Supports external LLM API integration (`OPENAI_API_KEY` / `GEMINI_API_KEY`) with a built-in local semantic fallback engine so reviews work offline out of the box.
+
+### 2. Cyclomatic Complexity & Code Smell Metrics
+- Computes file-level and function-level **Cyclomatic Complexity** ($M = E - N + 2P$) with risk classification (`Low Risk`, `Moderate Risk`, `High Risk`).
+- Tracks Lines of Code (LOC), source lines, comment lines, function counts, and class counts.
+- Detects architectural code smells including long methods, deep nesting, and parameter bloat.
+
+### 3. Automated Technical Documentation Generator
+- Extracts functions, classes, and Express REST endpoints directly from source files.
+- Generates formatted **JSDoc** / **Python Docstring** blocks and API endpoint tables.
+- Compiles a complete technical specification with one-click **Markdown export (`.md`)**.
+
+### 4. Review History, Search & Analytics
+- Persists submitted snippets, reviews, and findings in native **SQLite** (`node:sqlite`).
+- Filter audit history by keyword search, language, review type, or minimum score.
+- Inspect full past review findings in a modal viewer or manage/delete historical logs.
+- Interactive **Recharts** visualizations on the dashboard for score progression and language volume.
+
+### 5. Security & User Workspace
+- Authentication with `bcryptjs` password hashing and `jsonwebtoken` (JWT) bearer sessions.
+- Account registration, profile updates, password change, and token-based password reset flow.
+- Light and Dark theme switching persisted across sessions.
+
+---
+
+## Tech Stack
 
 | Layer | Technologies |
 | :--- | :--- |
-| **Frontend** | React 18, Vite, Tailwind CSS, Monaco Editor, Recharts, Lucide Icons |
-| **Backend** | Node.js 24, Express, Native `node:sqlite`, JWT (`jsonwebtoken`), Bcrypt |
-| **Static Linter (Stage 1)** | Espree AST Parser, Security checks, ESLint rules, Python AST parser |
-| **AI Intelligence (Stage 2)** | Gemini / OpenAI API integration + local cognitive semantic fallback |
-| **DevOps & Cloud** | Docker, Render Blueprint (`render.yaml`), Vercel (`vercel.json`) |
+| **Frontend** | React 18, React Router, Vite, Tailwind CSS, Monaco Editor (`@monaco-editor/react`), Recharts, Lucide Icons |
+| **Backend** | Node.js, Express, Native SQLite (`node:sqlite`), JWT (`jsonwebtoken`), `bcryptjs`, Multer |
+| **Analysis Engines** | `espree` JavaScript/TypeScript AST parser, Python & general pattern analyzers, complexity & doc generators |
+| **Deployment** | Docker, Render (`render.yaml`), Vercel (`client/vercel.json`) |
 
 ---
 
-## 🚀 Quick Start Guide
+## Project Structure
+
+```text
+AI_Code_review_assistant/
+├── client/                     # React + Vite frontend application
+│   ├── src/
+│   │   ├── components/
+│   │   │   ├── layout/         # AppLayout, Navbar, Sidebar, background effects
+│   │   │   └── review/         # StaticAnalysisResults, AIReviewResults, ComplexityDashboard, DocGeneratorView
+│   │   ├── context/            # AuthContext & ThemeContext
+│   │   └── pages/              # Dashboard, ReviewStudio, History, Settings, Auth pages
+│   ├── tailwind.config.js
+│   ├── vercel.json
+│   └── vite.config.js
+├── server/                     # Express + SQLite backend API
+│   ├── src/
+│   │   ├── config/             # JWT configuration
+│   │   ├── controllers/        # Auth & profile controllers
+│   │   ├── db/                 # Native SQLite schema & initialization
+│   │   ├── middleware/         # Auth, validation, error handling
+│   │   ├── routes/             # Auth, upload/snippets, reviews, GitHub scope routes
+│   │   ├── services/           # staticAnalyzer, aiReviewer, complexityAnalyzer, docGenerator
+│   │   └── server.js           # Express app entrypoint
+│   ├── tests/                  # Automated end-to-end test suites
+│   └── .env.example
+├── docs/                       # Reference specifications & README screenshots
+├── Dockerfile
+├── render.yaml
+└── package.json
+```
+
+---
+
+## API Overview
+
+| Method | Endpoint | Description |
+| :--- | :--- | :--- |
+| `GET` | `/api/health` | Service health check |
+| `POST` | `/api/auth/register` | Register a new user account |
+| `POST` | `/api/auth/login` | Authenticate user and issue JWT |
+| `POST` | `/api/auth/forgot-password` | Generate a password reset token |
+| `POST` | `/api/auth/reset-password` | Reset password using token |
+| `GET` | `/api/auth/me` | Fetch authenticated user profile |
+| `PUT` | `/api/auth/profile` | Update user name or password |
+| `POST` | `/api/upload` | Upload up to 10 source files (`multipart/form-data`) |
+| `POST` | `/api/snippets` | Save a code snippet to workspace |
+| `POST` | `/api/reviews/static` | Run Stage 1 static AST analysis |
+| `POST` | `/api/reviews/ai` | Run Stage 2 AI semantic review |
+| `POST` | `/api/reviews/complexity` | Compute complexity metrics and code smells |
+| `POST` | `/api/reviews/docs` | Generate JSDoc/Docstring & API Markdown docs |
+| `POST` | `/api/reviews/full` | Run combined Static + AI + Complexity review suite |
+| `GET` | `/api/reviews` | List and filter past reviews (`q`, `language`, `reviewType`, `minScore`) |
+| `GET` | `/api/reviews/:id` | Get full details and findings for a specific review |
+| `DELETE` | `/api/reviews/:id` | Delete a specific review |
+| `DELETE` | `/api/reviews` | Clear all review history for the current user |
+| `POST` | `/api/github/inspect` | Validate and inspect a GitHub repository URL |
+
+---
+
+## Getting Started
 
 ### Prerequisites
-- Node.js (v18 or v24 recommended)
-- npm or pnpm
+- **Node.js** v22+ or v24 LTS (uses built-in `node:sqlite`)
+- **npm**
 
-### 1. Installation
+### 1. Clone & Install Dependencies
 ```bash
-# Clone the repository
-git clone https://github.com/Saumya-01git/AI-Code-Review-Assistant-Project.git
-cd AI-Code-Review-Assistant-Project
+git clone <repository-url>
+cd AI_Code_review_assistant
 
-# Install all dependencies (root, server, client)
-npm run install:all
+# Install root, backend, and frontend dependencies
+npm install
+npm --prefix server install
+npm --prefix client install
 ```
 
-### 2. Development Mode
+### 2. Configure Environment Variables
+Create `server/.env` based on `server/.env.example`:
+```env
+PORT=5050
+NODE_ENV=development
+JWT_SECRET=change_this_to_a_secure_secret
+OPENAI_API_KEY=your_openai_or_gemini_api_key_here
+```
+> **Note:** Leaving `OPENAI_API_KEY` as a placeholder or unset will automatically activate the built-in semantic review engine so all features remain functional locally without an external API key.
+
+### 3. Run in Development Mode
 ```bash
-# Launch backend (port 5000) and frontend (port 5173) concurrently
+# Starts both the Express API server and Vite React frontend concurrently
 npm run dev
 ```
+- **Frontend**: `http://localhost:5174` (proxied to backend API configured in `client/vite.config.js`)
+- **Backend API**: `http://localhost:5050/api`
+- On the `/login` page, use **One-Click Demo Login** or register a new account to begin reviewing code immediately.
 
-- **Frontend URL**: `http://localhost:5173`
-- **Backend API URL**: `http://localhost:5000/api`
-
-### 3. Demo Credentials
-You can click the **One-Click Demo Login** button on `/login` or enter:
-- **Email**: `saumya@example.com`
-- **Password**: `developer123`
+### 4. Production Build
+```bash
+npm run build
+npm start
+```
 
 ---
 
-## 🧪 Automated Master Test Suite
+## Automated Tests
 
-The platform includes 9 automated test suites verifying all backend endpoints, AST rules, AI reasoning, complexity calculation, and auth flows:
+Run the full backend integration test suite (covering authentication, file uploads, GitHub URL validation, static AST rules, AI review, complexity calculation, documentation extraction, review history filtering, and validation errors):
 
+```bash
+npm test
+```
+Or run directly:
 ```bash
 node server/tests/run_tests.js
 ```
 
-**Expected Test Output**:
-```
-====================================================
-🚀 RUNNING ALL MASTER END-TO-END AUTOMATED TEST SUITES
-====================================================
-▶ Executing: auth.test.js...                ✅ 8/8 PASSED
-▶ Executing: upload.test.js...              ✅ 2/2 PASSED
-▶ Executing: github.test.js...              ✅ 1/1 PASSED
-▶ Executing: static_analysis.test.js...     ✅ 4/4 PASSED
-▶ Executing: ai_review.test.js...           ✅ 2/2 PASSED
-▶ Executing: complexity.test.js...          ✅ 2/2 PASSED
-▶ Executing: docs.test.js...                ✅ 2/2 PASSED
-▶ Executing: history.test.js...             ✅ 3/3 PASSED
-▶ Executing: validation_errors.test.js...   ✅ 6/6 PASSED
-====================================================
-🏁 TEST SUMMARY: 9 PASSED | 0 FAILED | TOTAL: 9
-🎉 ALL 9 TEST SUITES PASSED FLAWLESSLY!
-====================================================
-```
+---
+
+## Deployment
+
+- **Docker**: Build and serve using the included `Dockerfile` (`NODE_ENV=production`, port `5000`).
+- **Render**: Deploy directly using `render.yaml` with persistent disk storage mounted at `/app/server/data` for SQLite.
+- **Vercel**: Frontend routing and rewrite configuration provided in `client/vercel.json`.
 
 ---
 
-## 📚 Documentation Links
-- [REST API Documentation](docs/API_DOCUMENTATION.md)
-- [Sample Test Cases & Benchmarks](docs/SAMPLE_TEST_CASES.md)
-- [Cloud Deployment Guide](docs/DEPLOYMENT_GUIDE.md)
-- [Database Schema Specification](docs/DATABASE_SCHEMA.md)
-- [GitHub Integration Architecture](docs/DAY_05_GITHUB_INTEGRATION_ARCH.md)
+## Additional Documentation
+- [API Documentation](docs/API_DOCUMENTATION.md)
+- [Database Schema](docs/DATABASE_SCHEMA.md)
+- [Deployment Guide](docs/DEPLOYMENT_GUIDE.md)
+- [Sample Test Cases](docs/SAMPLE_TEST_CASES.md)
+- [UI Wireframes](docs/WIREFRAMES.md)
 
 ---
 
-## 📄 License
-MIT License. Developed as an advanced full-stack AI engineering platform.
+## License
+Distributed under the **MIT License**.
